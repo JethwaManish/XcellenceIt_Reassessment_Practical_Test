@@ -156,8 +156,8 @@ SECRET_KEY=your-secret-key-here
 DATABASE_URL=sqlite:///event_registration.db
 
 # SendGrid Configuration (Optional - for email notifications)
-SENDGRID_API_KEY=your-sendgrid-api-key-here
-SENDER_EMAIL=your-verified-sender@example.com
+SENDGRID_API_KEY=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
+SENDER_EMAIL=manishjethwa1234567890@gmail.com
 SENDER_NAME=Event Registration System
 
 # Application Settings
