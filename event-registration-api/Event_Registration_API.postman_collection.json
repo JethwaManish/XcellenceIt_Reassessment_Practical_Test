@@ -1,0 +1,400 @@
+{
+	"info": {
+		"_postman_id": "event-registration-api-2026",
+		"name": "Event Registration API",
+		"description": "Complete API collection for Event Registration System with SendGrid email integration",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Event APIs",
+			"item": [
+				{
+					"name": "Create Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Tech Conference 2026\",\n  \"description\": \"Annual technology conference featuring latest innovations in AI, Cloud, and Web Development\",\n  \"date\": \"2026-03-15T10:00:00\",\n  \"capacity\": 100,\n  \"location\": \"Convention Center, Mumbai, India\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/events/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"create"
+							]
+						},
+						"description": "Create a new event with title, description, date, capacity, and location"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Events",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/events",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events"
+							]
+						},
+						"description": "Retrieve all available events with registration counts and available spots"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Event by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/events/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"1"
+							]
+						},
+						"description": "Get specific event details by event ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Event",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/events/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"1"
+							]
+						},
+						"description": "Delete an event and all associated registrations (cascade delete)"
+					},
+					"response": []
+				}
+			],
+			"description": "Event management endpoints for creating, viewing, and deleting events"
+		},
+		{
+			"name": "Registration APIs",
+			"item": [
+				{
+					"name": "Register for Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"event_id\": 1,\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/events/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"register"
+							]
+						},
+						"description": "Register a user for an event. Sends automated confirmation email via SendGrid."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Registrations by Event",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/events/1/registrations",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"1",
+								"registrations"
+							]
+						},
+						"description": "Get all registrations for a specific event (Admin endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Registration",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/events/registrations/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"registrations",
+								"1"
+							]
+						},
+						"description": "Cancel a specific registration by registration ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Registration management endpoints for user registration and cancellation"
+		},
+		{
+			"name": "Utility APIs",
+			"item": [
+				{
+					"name": "API Information",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								""
+							]
+						},
+						"description": "Get API information and available endpoints"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check API health status and email service configuration"
+					},
+					"response": []
+				}
+			],
+			"description": "Utility endpoints for API information and health checks"
+		},
+		{
+			"name": "Test Scenarios",
+			"item": [
+				{
+					"name": "Create Multiple Events",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Python Workshop\",\n  \"description\": \"Hands-on workshop on Flask API development and best practices\",\n  \"date\": \"2026-02-15T14:00:00\",\n  \"capacity\": 50,\n  \"location\": \"Tech Hub, Bangalore, India\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/events/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"create"
+							]
+						},
+						"description": "Create additional test event"
+					},
+					"response": []
+				},
+				{
+					"name": "Test Duplicate Registration (Should Fail)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"event_id\": 1,\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/events/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"register"
+							]
+						},
+						"description": "Test duplicate registration prevention (use same email as previous registration)"
+					},
+					"response": []
+				},
+				{
+					"name": "Test Invalid Email (Should Fail)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"event_id\": 1,\n  \"name\": \"Test User\",\n  \"email\": \"invalid-email\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/events/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"register"
+							]
+						},
+						"description": "Test email validation (should fail with invalid email format)"
+					},
+					"response": []
+				},
+				{
+					"name": "Test Missing Fields (Should Fail)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"event_id\": 1,\n  \"name\": \"Test User\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/events/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"register"
+							]
+						},
+						"description": "Test required field validation (missing email field)"
+					},
+					"response": []
+				},
+				{
+					"name": "Test Non-Existent Event (Should Fail)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/events/9999",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"events",
+								"9999"
+							]
+						},
+						"description": "Test getting non-existent event (should return 404)"
+					},
+					"response": []
+				}
+			],
+			"description": "Test scenarios for validation and error handling"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000",
+			"type": "string"
+		}
+	]
+}
